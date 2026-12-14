@@ -3,8 +3,8 @@ name: Select local or cloud runner
 on:
   workflow_dispatch:
   schedule:
-    # 08:30 and 17:00 Asia/Shanghai (UTC+8)
-    - cron: "0 * * * *"
+    # Every six hours (UTC): 08:00, 14:00, 20:00, 02:00 Asia/Shanghai.
+    - cron: "0 */6 * * *"
   push:
     branches: [main]
     paths:

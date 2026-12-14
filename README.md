@@ -15,7 +15,7 @@
 | 类型 | 订阅链接 | 说明 |
 | --- | --- | --- |
 | V2Ray | `https://735754647.github.io/Free-Nodes/v2ray.txt` | Base64 编码订阅，适用于 v2rayN、v2rayNG 等客户端 |
-| Clash / Mihomo | `https://735754647.github.io/Free-Nodes/clash.yaml` | 完整 Clash/Mihomo 配置，包含自动延迟选择组 |
+| Clash / Mihomo | `https://735754647.github.io/Free-Nodes/clash.yaml` | 完整 Clash/Mihomo 配置，包含按使用场景划分的质量候选组 |
 | 原始节点 | `https://735754647.github.io/Free-Nodes/v2ray-raw.txt` | 未进行 Base64 编码的节点链接 |
 | 测速报告 | `https://735754647.github.io/Free-Nodes/report.json` | 节点来源、延迟、速度和错误信息 |
 | 状态页面 | `https://735754647.github.io/Free-Nodes/` | 最近一次生成结果和节点列表 |
@@ -32,7 +32,7 @@
 - 使用 Mihomo 测试代理连通性、延迟和限定大小的下载速度
 - 自动过滤不可用节点，并按速度和延迟排序
 - 通过代理出口 IP 识别国家，并将节点重命名为 `🇺🇸 美国 | VLESS | 001` 格式
-- 每天北京时间 08:30 和 17:00 自动更新，也支持在 Actions 页面手动运行
+- 每 6 小时自动更新（UTC 00:00、06:00、12:00、18:00；北京时间 08:00、14:00、20:00、次日 02:00），也支持在 Actions 页面手动运行
 - Windows x64 随项目提供便携 Python 3.12、Python 依赖和 Mihomo，首次运行无需另外下载运行环境
 - 生成 V2Ray、Clash/Mihomo、原始链接和 JSON 报告
 
