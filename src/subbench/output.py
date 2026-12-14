@@ -83,9 +83,9 @@ def _proxy_groups(nodes: list[Node]) -> list[dict]:
     stable = _rank(nodes, stable=True)
     fast = _rank(nodes, fast=True)
     daily = _rank(nodes) or nodes[:20]
-    stable_names = [node.name for node in stable] or names[:20]
-    fast_names = [node.name for node in fast] or names[:20]
-    daily_names = [node.name for node in daily]
+    stable_names = [node.name for node in stable] or ["DIRECT"]
+    fast_names = [node.name for node in fast] or ["DIRECT"]
+    daily_names = [node.name for node in daily if node.clash]
 
     groups = [
         {
@@ -105,7 +105,7 @@ def _proxy_groups(nodes: list[Node]) -> list[dict]:
             "proxies": stable_names,
         },
         {
-            "name": "⚡ 高速应用（速度优先）",
+            "name": "⚡ 高速应用（已完成速度测试）",
             "type": "url-test",
             "url": "https://www.google.com/generate_204",
             "interval": 600,
