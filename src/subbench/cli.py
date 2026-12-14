@@ -11,6 +11,7 @@ from .models import Node
 from .output import prepare_names, write_outputs
 from .parsers import parse_document
 from .prefilter import aliyun_tcp_prefilter, normalize_aliyun_url, tcp_prefilter
+from .quality import recheck_latency
 from .sources import fetch_sources, load_sources
 
 
@@ -163,6 +164,12 @@ def run(args: argparse.Namespace) -> int:
             ) as benchmark:
                 write_mihomo_config(workdir / "mihomo-nodes.yaml", nodes)
                 nodes = benchmark.benchmark(nodes)
+                recheck_latency(
+                    benchmark,
+                    nodes,
+                    limit=_int_env("QUALITY_RECHECK_LIMIT", 120),
+                    rounds=_int_env("QUALITY_RECHECK_ROUNDS", 3),
+                )
 
     max_latency = _int_env("MAX_LATENCY_MS", 3000)
     min_speed = _float_env("MIN_SPEED_MBPS", 0.1)
@@ -195,7 +202,7 @@ def run(args: argparse.Namespace) -> int:
                 )
     nodes.sort(
         key=lambda node: (
-            node.speed_mbps is None,
+            node.metadata.get("latency_jitter_ms", 10**9),
             -(node.speed_mbps or 0),
             node.latency_ms is None,
             node.latency_ms or 10**9,
