@@ -113,7 +113,7 @@ def _proxy_groups(nodes: list[Node]) -> list[dict]:
             "proxies": fast_names,
         },
         {
-            "name": "🤖 Gemini候选（出口信誉未验证）",
+            "name": "🤖 Gemini候选（稳定性筛选，非风控认证）",
             "type": "select",
             "proxies": stable_names,
         },
@@ -163,7 +163,7 @@ def write_outputs(output_dir: Path, nodes: list[Node], source_errors: list[dict[
         "nodes": [node.report_dict() for node in nodes],
         "limitations": [
             "Latency and speed measurements reflect the runner network, not every end user's location.",
-            "IP reputation/residential status is not measured; the Gemini group is only a candidate list.",
+            "IP reputation, residential status, and Google account eligibility are not measured; the Gemini group is only a network-quality candidate list, not an account-safety guarantee.",
             "A/B independent regional pools require measurements from both A and B networks.",
         ],
     }
@@ -183,7 +183,7 @@ def write_outputs(output_dir: Path, nodes: list[Node], source_errors: list[dict[
 <style>body{{font:16px system-ui,sans-serif;max-width:1100px;margin:40px auto;padding:0 20px}}table{{border-collapse:collapse;width:100%}}td,th{{border-bottom:1px solid #ddd;padding:8px;text-align:left}}code{{background:#f3f3f3;padding:2px 4px}}</style>
 <h1>场景化节点订阅</h1>
 <p>生成时间 {report['generated_at']}；通过基础测试节点 {len(nodes)} 个。</p>
-<p>分组：日常综合优选 / 稳定连接 / 高速应用 / Gemini候选（出口信誉未验证）/ 故障备用 / 手动选择。</p>
+<p>分组：日常综合优选 / 稳定连接 / 高速应用 / Gemini候选（稳定性筛选，非风控认证）/ 故障备用 / 手动选择。</p>
 <p>注意：本报告不代表 A/B 两地实测，也不提供 IP 纯净度或账号安全保证。</p>
 <ul><li><a href="v2ray.txt">V2Ray Base64 subscription</a></li><li><a href="clash.yaml">Clash/Mihomo config</a></li><li><a href="v2ray-raw.txt">Raw links</a></li><li><a href="report.json">JSON report</a></li></ul>
 <table><thead><tr><th>#</th><th>节点</th><th>协议</th><th>延迟</th><th>速度</th><th>波动</th></tr></thead><tbody>{rows}</tbody></table>
